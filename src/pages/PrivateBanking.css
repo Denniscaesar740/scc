@@ -1,0 +1,539 @@
+/* =========================================================
+   Private Banking — matches uploaded screenshot exactly
+   ========================================================= */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.pvb-root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-height: 100vh;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* ══════════════════════════════════════════
+   TOP NAV BAR  (dark charcoal strip)
+══════════════════════════════════════════ */
+.pvb-topnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #2b2b2b;
+  padding: 0 24px;
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.pvb-topnav__links {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-wrap: nowrap;
+}
+
+.pvb-topnav__links a {
+  color: rgba(255,255,255,0.82);
+  font-size: 11.5px;
+  text-decoration: none;
+  padding: 0 8px;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+.pvb-topnav__links a:hover { color: #fff; }
+
+.pvb-topnav__sep {
+  color: rgba(255,255,255,0.3);
+  font-size: 11px;
+}
+
+/* SC logo button in top-right */
+.pvb-topnav__sclink {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+
+/* ── SC Logo (real component) ── */
+.pvb-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Force all SVG paths white on the dark top bar */
+.pvb-logo .pvb-logo__svg {
+  height: 28px;
+  width: auto;
+}
+.pvb-logo .pvb-logo__svg .logo-lettering {
+  fill: #fff !important;
+}
+.pvb-logo .pvb-logo__svg .icon-part-green {
+  fill: #38D200 !important;
+}
+.pvb-logo .pvb-logo__svg .icon-part-blue {
+  fill: #0473EA !important;
+}
+
+.pvb-logo__sub {
+  color: rgba(255,255,255,0.6);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  white-space: nowrap;
+  border-left: 1px solid rgba(255,255,255,0.25);
+  padding-left: 8px;
+  margin-left: 2px;
+}
+
+/* ══════════════════════════════════════════
+   HERO — full-bleed background image
+══════════════════════════════════════════ */
+.pvb-hero {
+  flex: 1;
+  position: relative;
+  background-image: url('/pvb/pre-login-image2.88929ee6bab94fc61e58.jpg');
+  background-size: cover;
+  background-position: center 40%;
+  display: flex;
+  align-items: center;
+  padding: 0 48px;
+  gap: 40px;
+  overflow: hidden;
+}
+
+/* Subtle dark tint over the whole image */
+.pvb-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.38);
+  pointer-events: none;
+}
+
+/* ── Language selector ── */
+.pvb-lang {
+  position: absolute;
+  top: 16px;
+  right: 56px;
+  z-index: 10;
+}
+
+.pvb-lang__btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background 0.15s;
+}
+.pvb-lang__btn:hover { background: rgba(255,255,255,0.1); }
+
+.pvb-lang__menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  list-style: none;
+  overflow: hidden;
+  min-width: 120px;
+  z-index: 100;
+}
+.pvb-lang__menu li button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 9px 14px;
+  font-size: 13px;
+  color: #333;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.pvb-lang__menu li button:hover { background: #f0f4f8; color: #0066cc; }
+.pvb-lang__menu li[aria-selected=true] button { font-weight: 600; color: #0066cc; }
+
+/* ══════════════════════════════════════════
+   LEFT PANEL — Market Insights
+══════════════════════════════════════════ */
+.pvb-insights {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  max-width: 520px;
+  background: rgba(30, 30, 30, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  padding: 36px 36px 32px;
+  color: #fff;
+  border-radius: 2px;
+}
+
+.pvb-insights__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.72);
+  margin-bottom: 14px;
+}
+
+.pvb-insights__heading {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.pvb-insights__bullets {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.pvb-insights__bullets li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.85);
+}
+
+.pvb-insights__bullets li::before {
+  content: '○';
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 10px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.8;
+}
+
+.pvb-insights__cta {
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.75);
+  color: #fff;
+  border-radius: 20px;
+  padding: 9px 24px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  letter-spacing: 0.02em;
+}
+.pvb-insights__cta:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: #fff;
+}
+
+/* ══════════════════════════════════════════
+   RIGHT PANEL — White Login Card
+══════════════════════════════════════════ */
+.pvb-card {
+  position: relative;
+  z-index: 2;
+  background: #fff;
+  width: 340px;
+  flex-shrink: 0;
+  padding: 32px 28px 28px;
+  border-radius: 2px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.25);
+  /* Align card to the right side */
+  margin-left: auto;
+}
+
+.pvb-card__title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  line-height: 1.3;
+  margin-bottom: 18px;
+}
+
+/* ── Tabs ── */
+.pvb-tabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 10px;
+}
+
+.pvb-tab {
+  background: none;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: #888;
+  cursor: pointer;
+  padding: 0 0 2px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+  position: relative;
+  bottom: -11px; /* sit on the border */
+}
+
+.pvb-tab--active {
+  color: #0066cc;
+  border-bottom: 2px solid #0066cc;
+}
+
+.pvb-tab:hover:not(.pvb-tab--active) { color: #333; }
+
+.pvb-tabs__sep {
+  color: #ccc;
+  font-size: 14px;
+  bottom: -9px;
+  position: relative;
+}
+
+/* ── Form ── */
+.pvb-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Field ── */
+.pvb-field {
+  position: relative;
+}
+
+.pvb-field__input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #bbb;
+  outline: none;
+  padding: 8px 0;
+  font-size: 13.5px;
+  color: #333;
+  background: transparent;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.pvb-field__input::placeholder {
+  color: #999;
+  font-size: 13.5px;
+}
+
+.pvb-field__input:focus {
+  border-bottom-color: #0066cc;
+}
+
+.pvb-field--password .pvb-field__input {
+  padding-right: 32px;
+}
+
+.pvb-field__eye {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #999;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  transition: color 0.15s;
+}
+.pvb-field__eye:hover { color: #555; }
+
+/* ── LOGIN Button ── */
+.pvb-btn--login {
+  width: 100%;
+  background: #0066cc;
+  color: #fff;
+  border: none;
+  border-radius: 24px;
+  padding: 13px 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 10px rgba(0,102,204,0.3);
+}
+.pvb-btn--login:hover {
+  background: #0055aa;
+  box-shadow: 0 4px 18px rgba(0,102,204,0.4);
+}
+
+/* ── Forgot links ── */
+.pvb-forgot {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+}
+.pvb-forgot__link {
+  font-size: 12.5px;
+  color: #0066cc;
+  text-decoration: none;
+  transition: opacity 0.15s;
+  display: block;
+}
+.pvb-forgot__link:hover { text-decoration: underline; opacity: 0.8; }
+
+/* ── Sign Up placeholder ── */
+.pvb-signup-msg {
+  padding: 8px 0;
+}
+.pvb-signup-msg p {
+  font-size: 13px;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* ══════════════════════════════════════════
+   BOTTOM NOTICE BAR
+══════════════════════════════════════════ */
+.pvb-notice {
+  display: flex;
+  align-items: center;
+  background: #2b2b2b;
+  padding: 0 20px;
+  height: 42px;
+  flex-shrink: 0;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.pvb-notice__icon {
+  color: #e8a000;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.pvb-notice__bold {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pvb-notice__text {
+  color: rgba(255,255,255,0.75);
+  font-size: 12px;
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pvb-notice__cta {
+  background: #e05c00;
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  padding: 5px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+.pvb-notice__cta:hover { background: #c04e00; }
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 860px) {
+  .pvb-root {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .pvb-topnav {
+    padding: 0 12px;
+  }
+
+  .pvb-logo .pvb-logo__svg {
+    height: 24px;
+  }
+
+  .pvb-logo__sub {
+    display: none;
+  }
+
+  .pvb-hero {
+    flex-direction: column;
+    padding: 24px 20px;
+    align-items: flex-start;
+    overflow-y: auto;
+    height: auto;
+  }
+  .pvb-insights {
+    max-width: 100%;
+    width: 100%;
+  }
+  .pvb-card {
+    width: 100%;
+    margin-left: 0;
+  }
+  .pvb-topnav__links {
+    display: none;
+  }
+
+  .pvb-lang {
+    top: 10px;
+    right: 14px;
+  }
+
+  .pvb-notice {
+    height: auto;
+    min-height: 42px;
+    padding: 8px 12px;
+    flex-wrap: wrap;
+  }
+
+  .pvb-notice__text {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+}
+
+@media (max-width: 480px) {
+  .pvb-hero {
+    padding: 16px 12px;
+    gap: 14px;
+  }
+
+  .pvb-insights {
+    padding: 22px 16px 18px;
+  }
+
+  .pvb-card {
+    padding: 20px 16px 16px;
+  }
+
+  .pvb-insights__heading { font-size: 1.5rem; }
+  .pvb-card__title { font-size: 1.15rem; }
+  .pvb-notice__cta { width: 100%; }
+}

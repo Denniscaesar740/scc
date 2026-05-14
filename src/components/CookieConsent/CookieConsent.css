@@ -1,0 +1,110 @@
+.cookie-consent-overlay {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--sc-white);
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 9999;
+  border-top: 2px solid var(--sc-blue);
+  animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.cookie-consent-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 24px var(--content-padding);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .cookie-consent-container {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.cookie-consent-content {
+  flex: 1;
+}
+
+.cookie-consent-content h2 {
+  font-size: var(--font-size-lg);
+  color: var(--sc-navy);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.cookie-consent-content p {
+  font-size: var(--font-size-sm);
+  color: var(--sc-text-body);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.cookie-consent-content a {
+  color: var(--sc-blue);
+  text-decoration: underline;
+}
+
+.cookie-consent-content a:hover {
+  color: var(--sc-hover-blue);
+}
+
+.cookie-consent-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: max-content;
+}
+
+@media (min-width: 480px) {
+  .cookie-consent-actions {
+    flex-direction: row;
+  }
+}
+
+.cookie-btn-accept,
+.cookie-btn-decline {
+  padding: 12px 24px;
+  border-radius: 24px;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: center;
+}
+
+.cookie-btn-accept {
+  background-color: var(--sc-blue);
+  color: var(--sc-white);
+  border: 2px solid var(--sc-blue);
+}
+
+.cookie-btn-accept:hover {
+  background-color: var(--sc-hover-blue);
+  border-color: var(--sc-hover-blue);
+}
+
+.cookie-btn-decline {
+  background-color: transparent;
+  color: var(--sc-blue);
+  border: 2px solid var(--sc-blue);
+}
+
+.cookie-btn-decline:hover {
+  background-color: var(--sc-blue);
+  color: var(--sc-white);
+}
